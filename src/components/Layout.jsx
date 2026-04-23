@@ -6,8 +6,7 @@ export default function Layout() {
   return (
     <div>
       <Navbar />
-      {navigation.state === "loading" && <Loading />}
-      <Outlet />
+      { navigation.state === "loading" ? <Loading /> : <Outlet /> }
     </div>
   );
 }

@@ -1,7 +1,7 @@
 export default function HomePage() {
-    return (
-        <div>
-            <p>You are at home page</p>
-        </div>
-    )
+  return (
+    <div>
+      <p>Welcome to our shop</p>
+    </div>
+  );
 }

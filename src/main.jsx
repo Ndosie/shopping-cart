@@ -5,7 +5,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Layout from "./components/Layout";
 import ErrorPage from "./pages/ErrorPage";
 import HomePage from "./pages/HomePage";
-import ShopPage from "./pages/ShopPage";
+import ShopPage, { loader as productsLoader } from "./pages/ShopPage";
 import ShoopingCartPage from "./pages/ShoppinCartPage";
 
 const router = createBrowserRouter([
@@ -24,6 +24,7 @@ const router = createBrowserRouter([
           {
             path: "shop",
             element: <ShopPage />,
+            loader: productsLoader,
           },
           {
             path: "cart",
