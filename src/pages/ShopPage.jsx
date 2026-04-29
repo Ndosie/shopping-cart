@@ -11,11 +11,13 @@ export default function ShopPage() {
   const products = useLoaderData();
 
   return (
-    <div>
-      <h1>Our Products</h1>
-      {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
-      ))}
+    <div className="flex flex-col items-center">
+      <h1 className="text-2xl font-bold mb-4">Our Products</h1>
+      <div className="flex flex-col gap-5">
+        {products.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </div>
     </div>
   );
 }

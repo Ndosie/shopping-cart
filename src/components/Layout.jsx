@@ -4,9 +4,11 @@ import { Outlet, useNavigation } from "react-router-dom";
 export default function Layout() {
   const navigation = useNavigation();
   return (
-    <div>
+    <div className="min-h-screen bg-gray-100">
       <Navbar />
-      { navigation.state === "loading" ? <Loading /> : <Outlet /> }
+      <div className="p-6">
+        {navigation.state === "loading" ? <Loading /> : <Outlet />}
+      </div>
     </div>
   );
 }
