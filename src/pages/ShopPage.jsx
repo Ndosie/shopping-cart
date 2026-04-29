@@ -13,7 +13,7 @@ export default function ShopPage() {
   return (
     <div className="flex flex-col items-center">
       <h1 className="text-2xl font-bold mb-4">Our Products</h1>
-      <div className="flex flex-col gap-5">
+      <div className="grid grid-cols-3 gap-5">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
