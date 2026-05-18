@@ -5,6 +5,10 @@ import { addProduct } from "../services/cart.service";
 export async function action({ request }) {
   const formData = await request.formData();
   const data = Object.fromEntries(formData);
+  if (data.quantity <= 0) {
+    alert("Please enter the quantity.");
+    return;
+  }
   addProduct(data);
 }
 
@@ -13,7 +17,7 @@ export default function ProductCard({ product }) {
 
   return (
     <div className="flex flex-col gap-3 w-90 bg-white rounded-3xl p-6">
-      <div className="w-80 aspect-[4/3] overflow-hidden rounded-xl">
+      <div className="size-80 overflow-hidden rounded-xl">
         <img className="w-full object-fill rounded-xl" src={product.image} />
       </div>
       <div className="flex flex-col gap-1 p-2">
@@ -23,6 +27,7 @@ export default function ProductCard({ product }) {
           <input type="hidden" name="id" value={product.id} />
           <input type="hidden" name="title" value={product.title} />
           <input type="hidden" name="price" value={product.price} />
+          <input type="hidden" name="image" value={product.image} />
           <div className="flex gap-3 justify-center">
             <button
               type="button"
@@ -30,7 +35,7 @@ export default function ProductCard({ product }) {
               onClick={() => {
                 setQuantity(quantity - 1);
               }}
-              className="rounded-md bg-sky-500 hover:bg-sky-700 text-white font-bold p-3 size-10 flex items-center justify-center"
+              className="rounded-md bg-indigo-600 hover:bg-indigo-700 text-white font-bold p-3 size-10 flex items-center justify-center"
             >
               -
             </button>
@@ -39,19 +44,19 @@ export default function ProductCard({ product }) {
               name="quantity"
               onChange={(e) => setQuantity(e.target.value)}
               value={quantity}
-              className="border border-sky-500 focus:outline-none focus:border-sky-700 rounded-md p-1 text-center"
+              className="border border-indigo-500 focus:outline-none focus:border-indigo-700 rounded-md p-1 text-center"
             />
             <button
               type="button"
               onClick={() => setQuantity(quantity + 1)}
-              className="rounded-md bg-sky-500 hover:bg-sky-700 text-white font-bold p-2 size-10 flex items-center justify-center"
+              className="rounded-md bg-indigo-600 hover:bg-indigo-700 text-white font-bold p-2 size-10 flex items-center justify-center"
             >
               +
             </button>
           </div>
           <button
             type="submit"
-            className="bg-sky-500 hover:bg-sky-700 text-white font-bold rounded-md p-2"
+            className=" bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-md p-2"
           >
             Add to Cart
           </button>

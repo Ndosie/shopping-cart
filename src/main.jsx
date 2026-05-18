@@ -7,9 +7,6 @@ import ErrorPage from "./pages/ErrorPage";
 import HomePage from "./pages/HomePage";
 import { action as cartAction } from "./components/ProductCard";
 import ShopPage, { loader as productsLoader } from "./pages/ShopPage";
-import ShoopingCartPage, {
-  loader as cartLoader,
-} from "./pages/ShoppinCartPage";
 
 const router = createBrowserRouter([
   {
@@ -29,11 +26,6 @@ const router = createBrowserRouter([
             element: <ShopPage />,
             loader: productsLoader,
             action: cartAction,
-          },
-          {
-            path: "cart",
-            element: <ShoopingCartPage />,
-            loader: cartLoader,
           },
         ],
       },
