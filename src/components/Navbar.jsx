@@ -19,6 +19,14 @@ export default function Navbar() {
     0,
   );
 
+  const refreshCart = () => {
+    setCartItems([...getCartProducts()]);
+  };
+
+  useEffect(() => {
+    refreshCart();
+  }, []);
+
   useEffect(() => {
     const fetchCartItems = () => {
       setCartItems(getCartProducts());
@@ -64,7 +72,7 @@ export default function Navbar() {
                       <DialogTitle className="text-lg font-medium text-gray-900">
                         Shopping Cart
                       </DialogTitle>
-                      <div classname="ml-3 flex h-7 items-center">
+                      <div className="ml-3 flex h-7 items-center">
                         <button
                           type="button"
                           onClick={() => setOpen(false)}
@@ -84,42 +92,48 @@ export default function Navbar() {
                           </p>
                         ) : (
                           cartItems.map((product) => (
-                            <CartItem key={product.id} product={product} />
+                            <CartItem
+                              key={product.id}
+                              product={product}
+                              onCartChange={refreshCart}
+                            />
                           ))
                         )}
                       </div>
                     </div>
                   </div>
-                  <div className="border-t border-gray-200 px-4 py-6 sm:px-6">
-                    <div className="flex justify-between text-base font-medium text-gray-900">
-                      <p>Subtotal</p>
-                      <p>${subTotal.toLocaleString()}</p>
-                    </div>
-                    <p className="mt-0.5 text-sm text-gray-500">
-                      Shipping and taxes to be calculated at checkout.
-                    </p>
-                    <div className="mt-6">
-                      <a
-                        href="#"
-                        className="flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-6 py-3 text-base font-medium text-white shadow-xs hover:bg-indigo-700"
-                      >
-                        Checkout
-                      </a>
-                    </div>
-                    <div className="mt-6 flex justify-center text-center text-sm text-gray-500">
-                      <p>
-                        or{" "}
-                        <button
-                          className="font-medium text-indigo-600 hover:text-indigo-500"
-                          type="button"
-                          onClick={() => setOpen(false)}
-                        >
-                          Continue Shopping
-                          <span aria-hidden="true"> &rarr;</span>
-                        </button>
+                  {cartItems.length > 0 && (
+                    <div className="border-t border-gray-200 px-4 py-6 sm:px-6">
+                      <div className="flex justify-between text-base font-medium text-gray-900">
+                        <p>Subtotal</p>
+                        <p>${subTotal.toLocaleString()}</p>
+                      </div>
+                      <p className="mt-0.5 text-sm text-gray-500">
+                        Shipping and taxes to be calculated at checkout.
                       </p>
+                      <div className="mt-6">
+                        <a
+                          href="#"
+                          className="flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-6 py-3 text-base font-medium text-white shadow-xs hover:bg-indigo-700"
+                        >
+                          Checkout
+                        </a>
+                      </div>
+                      <div className="mt-6 flex justify-center text-center text-sm text-gray-500">
+                        <p>
+                          or{" "}
+                          <button
+                            className="font-medium text-indigo-600 hover:text-indigo-500"
+                            type="button"
+                            onClick={() => setOpen(false)}
+                          >
+                            Continue Shopping
+                            <span aria-hidden="true"> &rarr;</span>
+                          </button>
+                        </p>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               </DialogPanel>
             </div>

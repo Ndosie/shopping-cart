@@ -42,7 +42,7 @@ export default function ProductCard({ product }) {
             <input
               type="number"
               name="quantity"
-              onChange={(e) => setQuantity(e.target.value)}
+              onChange={(e) => setQuantity(Number(e.target.value))}
               value={quantity}
               className="border border-indigo-500 focus:outline-none focus:border-indigo-700 rounded-md p-1 text-center"
             />
